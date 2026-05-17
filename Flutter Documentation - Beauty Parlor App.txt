@@ -1,0 +1,348 @@
+============================================================
+BEAUTY PARLOR APPOINTMENT SYSTEM
+Flutter Mobile Application Documentation
+========================================
+
+1. PROJECT OVERVIEW
+
+---
+
+This Flutter application is the mobile frontend of the Beauty Parlor / Salon
+Appointment Booking System.
+
+The app is fully integrated with a Laravel REST API backend and supports:
+
+* User & Admin authentication
+* Role-based dashboards
+* Appointment booking and management
+* Admin management of categories, services, slots
+* Secure password reset using deep links
+
+This application is production-ready and suitable for marketplaces such as
+CodeCanyon and Codester.
+
+---
+
+2. TECH STACK
+
+---
+
+* Flutter (Dart SDK ^3.10.4)
+* Material UI
+* REST API (HTTP package)
+* SharedPreferences for local storage
+* App Links for deep linking
+* Laravel Sanctum authentication (backend)
+
+---
+
+3. APPLICATION ROLES
+
+---
+
+The application supports two roles received from the backend:
+
+1. Admin
+2. User
+
+The role is returned during login and controls:
+
+* Screen navigation
+* Dashboard access
+* Feature permissions
+
+---
+
+4. PROJECT STRUCTURE
+
+---
+
+lib/
+core/
+
+* api/
+
+  * api_client.dart
+  * api_endpoints.dart
+  * api_exception.dart
+* storage/
+
+  * local_storage.dart
+* deeplink/
+
+  * deep_link_handler.dart
+
+features/
+
+* splash/
+
+  * splash_screen.dart
+* auth/
+
+  * controllers/
+
+    * auth_controller.dart
+  * services/
+
+    * auth_api_service.dart
+  * screens/
+
+    * login_screen.dart
+    * register_screen.dart
+    * forgot_password_screen.dart
+    * change_password_screen.dart
+* admin/
+
+  * screens/
+
+    * dashboard
+    * categories
+    * services
+    * slots
+    * appointments
+  * services/
+
+    * admin_category_api.dart
+    * admin_service_api.dart
+    * admin_slot_api.dart
+    * admin_appointment_api.dart
+* user/
+
+  * screens/
+
+    * dashboard
+    * categories
+    * booking
+    * appointments
+  * services/
+
+    * user_category_api.dart
+    * user_service_api.dart
+    * user_slot_api.dart
+    * user_appointment_api.dart
+
+models/
+
+* user_model.dart
+* category_model.dart
+* service_model.dart
+* slot_model.dart
+* appointment_model.dart
+
+main.dart
+navigator_key.dart
+
+---
+
+5. AUTHENTICATION FLOW
+
+---
+
+LOGIN:
+
+* API: POST /api/login
+* Returns token and role
+* Token and role saved locally
+* Redirects to Admin or User dashboard
+
+REGISTER:
+
+* API: POST /api/register
+* Creates a user account
+* Redirects to login screen after success
+
+LOGOUT:
+
+* API: POST /api/logout
+* Clears local token and role
+* Redirects to login screen
+
+---
+
+6. SPLASH SCREEN & AUTO LOGIN
+
+---
+
+* Splash screen checks stored token and role
+* If user is logged in:
+
+  * Admin → Admin Dashboard
+  * User → User Dashboard
+* If not logged in:
+
+  * Redirects to Login Screen
+
+---
+
+7. PASSWORD MANAGEMENT
+
+---
+
+FORGOT PASSWORD:
+
+* User enters email
+* API sends reset link
+
+RESET PASSWORD (Deep Link):
+
+* Deep link format:
+  [https://beautyparlor.app/reset-password?token=XXX&email=YYY](https://beautyparlor.app/reset-password?token=XXX&email=YYY)
+* App captures the link and opens reset screen securely
+
+CHANGE PASSWORD:
+
+* Available for logged-in Admin and User
+* Requires current and new password
+
+---
+
+8. API COMMUNICATION LAYER
+
+---
+
+ApiClient:
+
+* Centralized HTTP handler
+* Automatically attaches auth token
+* Handles:
+
+  * Timeouts
+  * No internet
+  * Unauthorized access
+  * Server errors
+
+ApiEndpoints:
+
+* Centralized API URLs
+* Easy server/base URL change
+* Supports future API versioning
+
+---
+
+9. ADMIN MODULE
+
+---
+
+Admin Dashboard Features:
+
+* Manage Appointments
+* Manage Categories
+* Manage Services
+* Manage Time Slots
+* Change Password
+
+Admin Appointments:
+
+* View all appointments
+* Approve appointments
+* Cancel appointments
+* Mark appointments as completed
+
+Admin Categories:
+
+* Create category
+* Update category
+* Delete category
+
+Admin Services:
+
+* Assign services to categories
+* Set price and duration
+* Activate / deactivate services
+
+Admin Slots:
+
+* Create time slots
+* Update time slots
+* Delete time slots
+
+---
+
+10. USER MODULE
+
+---
+
+User Dashboard Features:
+
+* Book Appointment
+* View My Appointments
+* Change Password
+
+Booking Flow:
+
+1. Select Category
+2. Select Service
+3. Select Date
+4. Select Time Slot
+5. Confirm Booking
+
+My Appointments:
+
+* View appointment status
+* Cancel pending or approved appointments
+
+---
+
+11. DATA MODELS
+
+---
+
+The app uses strongly typed Dart models for API data mapping:
+
+* UserModel
+* CategoryModel
+* ServiceModel
+* SlotModel
+* AppointmentModel
+
+All models support JSON serialization.
+
+---
+
+12. UI & UX
+
+---
+
+* Clean and modern UI
+* Gradient-based premium design
+* Responsive layouts
+* Loading indicators on API calls
+* Pull-to-refresh support
+* Overflow-safe text handling
+
+---
+
+13. SECURITY
+
+---
+
+* Token-based authentication
+* Role-based access control
+* Secure deep link handling
+* No sensitive data stored in plain text
+
+---
+
+14. BUILD & RUN
+
+---
+
+1. Install Flutter SDK
+2. Run: flutter pub get
+3. Update API base URL if needed
+4. Run: flutter run
+
+---
+
+15. MARKETPLACE READY NOTES
+
+---
+
+* Clean architecture
+* Well-structured code
+* Easy customization
+* Laravel backend fully compatible
+
+---
+
+# END OF DOCUMENTATION
